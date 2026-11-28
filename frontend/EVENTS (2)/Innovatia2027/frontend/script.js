@@ -1,3 +1,4 @@
+
 /**
  * Innovatia 2026 Registration Frontend Script (Supabase Storage & DB Integration)
  * Location: frontend/EVENTS (2)/Innovatia2026/frontend/script.js
@@ -7,11 +8,7 @@
  */
 
 
-
-
 // 1. RESOLVE CONFIGURATION (FROM config.js OR FALLBACK)
-
-
 
 const CONFIG = (typeof API_CONFIG !== "undefined" && API_CONFIG) ? API_CONFIG : {
     SUPABASE_URL: "https://sndmziujhdylwxtbmkyl.supabase.co",
@@ -74,11 +71,11 @@ function toggleTeamSection() {
     const m2Container = document.getElementById("member2_container");
     const m1Title = document.getElementById("m1_title");
 
-    const m2Inputs = ["m2_name", "m2_college", "m2_department", "m2_year", "m2_email", "m2_whatsapp"];
+    const m2Inputs = ["m2_name", "m2_college", "m2_department", "m2_year", "m2_email", "m2_whatsapp", "m2_food_preference"];
 
     if (type === "team") {
         if (m2Container) m2Container.style.display = "block";
-        if (m1Title) m1Title.innerText = "Team Leader Details";
+        if (m1Title) m1Title.innerText = "Member 1 Details";
         m2Inputs.forEach(id => {
             const el = document.getElementById(id) || document.querySelector('[name="' + id + '"]');
             if (el) el.setAttribute("required", "required");
@@ -323,7 +320,6 @@ async function insertRegistrationToSupabase(record) {
             .from(CONFIG.TABLE_NAME)
             .insert([record])
 
-
         if (error) {
             throw new Error(error.message || error.details || "Database insertion failed.");
         }
@@ -356,11 +352,7 @@ async function insertRegistrationToSupabase(record) {
 }
 
 
-
-
 // 2. DOM INITIALIZATION & SUBMIT HANDLER
-
-
 
 document.addEventListener("DOMContentLoaded", function () {
     const regForm = document.getElementById("innovatiaForm") ||
@@ -395,10 +387,10 @@ document.addEventListener("DOMContentLoaded", function () {
         // Ensure .env variables have finished loading if promise is pending
         if (CONFIG.ready && typeof CONFIG.ready.then === "function") {
             try {
-                        await CONFIG.ready;
+                await CONFIG.ready;
 
-        console.log('[Innovatia 2026 Config] STORAGE_BUCKET (CONFIG):', CONFIG.STORAGE_BUCKET);
-        console.log('[Innovatia 2026 Config] STORAGE_BUCKET (derived):', (CONFIG.STORAGE_BUCKET || (typeof API_CONFIG !== "undefined" && API_CONFIG.STORAGE_BUCKET) || "payment-receipts").trim());
+                console.log('[Innovatia 2026 Config] STORAGE_BUCKET (CONFIG):', CONFIG.STORAGE_BUCKET);
+                console.log('[Innovatia 2026 Config] STORAGE_BUCKET (derived):', (CONFIG.STORAGE_BUCKET || (typeof API_CONFIG !== "undefined" && API_CONFIG.STORAGE_BUCKET) || "payment-receipts").trim());
             } catch (_) {}
         }
 
@@ -455,29 +447,31 @@ document.addEventListener("DOMContentLoaded", function () {
             const regType = (formData.get("registration_type") || "single").toLowerCase();
             const isTeam = regType === "team";
 
-
             const record = {
-                // Primary key will be auto‑generated (bigint)
+                // Primary key will be auto-generated (bigint)
                 // Use the generated registration ID for our custom identifier
                 registration_id: regId,
 
-                // Map primary participant fields to top‑level columns
+                // Map primary participant fields to top-level columns
                 full_name: (formData.get("m1_name") || "").trim(),
                 email: (formData.get("m1_email") || "").trim(),
                 phone: (formData.get("m1_whatsapp") || "").trim(),
                 college: (formData.get("m1_college") || "").trim(),
                 department: (formData.get("m1_department") || "").trim(),
                 year_of_study: (formData.get("m1_year") || "").trim(),
+
                 // Team name – use second member name if this is a team registration
                 team_name: isTeam ? ((formData.get("m2_name") || "").trim() || null) : null,
                 event_name: "Innovatia2026",
+
                 // Payment fields
                 payment_amount: null,
                 transaction_id: (formData.get("upi_ref_id") || "").trim(),
                 payment_screenshot_url: screenshotUrl,
                 payment_status: "PENDING",
                 expectations: (formData.get("expectations") || "").trim() || null,
-                // Preserve the detailed per‑member columns that already exist in the table
+
+                // Preserve the detailed per-member columns that already exist in the table
                 m1_name: (formData.get("m1_name") || "").trim(),
                 m1_college: (formData.get("m1_college") || "").trim(),
                 m1_department: (formData.get("m1_department") || "").trim(),
@@ -485,6 +479,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 m1_email: (formData.get("m1_email") || "").trim(),
                 m1_whatsapp: (formData.get("m1_whatsapp") || "").trim(),
                 m1_alt_phone: (formData.get("m1_alt_phone") || "").trim() || null,
+
+                // Food preferences
+                m1_food_preference: (formData.get("m1_food_preference") || "").trim(),
+                m2_food_preference: isTeam ? ((formData.get("m2_food_preference") || "").trim() || null) : null,
+
                 m2_name: isTeam ? ((formData.get("m2_name") || "").trim() || null) : null,
                 m2_college: isTeam ? ((formData.get("m2_college") || "").trim() || null) : null,
                 m2_department: isTeam ? ((formData.get("m2_department") || "").trim() || null) : null,
@@ -506,7 +505,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (responseDiv) {
                 responseDiv.className = "status-success";
                 responseDiv.style.display = "block";
-                
+
                 responseDiv.innerHTML = `
                     <h3><i class="fas fa-check-circle"></i> Registration Received!</h3>
                     <p style="margin-top: 8px;">Your response has been logged successfully.</p>
@@ -522,12 +521,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     </p>
 
                     <p style="margin-top: 6px; color: var(--text-dim);">
-                        <strong>Payment Status:</strong> Pending Verification
+                        <strong>Payment Status:</strong> Confirmation Mail will be sent soon. 
                     </p>
 
-                    <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-muted);">
-                        Organizers will cross-check your UPI transaction reference ID. You will receive confirmation once verified.
-                    </p>
+                    
                 `;
             }
         } catch (err) {

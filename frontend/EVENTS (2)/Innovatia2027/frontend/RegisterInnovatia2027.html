@@ -309,6 +309,14 @@
                         <label>WhatsApp Number <span class="req">*</span></label>
                         <input type="tel" name="m1_whatsapp" placeholder="10-digit phone number" required />
                     </div>
+                    <div class="form-group">
+                        <label for="m1_food_preference">Food Preference <span class="req">*</span></label>
+                        <select id="m1_food_preference" name="m1_food_preference" required>
+                            <option value="" selected disabled>Select Food Preference</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Non-Vegetarian">Non-Vegetarian</option>
+                        </select>
+                    </div>
                     <div class="form-group full-width">
                         <label>Alternative Phone Number (Optional)</label>
                         <input type="tel" name="m1_alt_phone" placeholder="Emergency contact number" />
@@ -344,6 +352,14 @@
                         <div class="form-group">
                             <label>WhatsApp Number <span class="req">*</span></label>
                             <input type="tel" id="m2_whatsapp" name="m2_whatsapp" placeholder="10-digit phone number" />
+                        </div>
+                        <div class="form-group">
+                            <label for="m2_food_preference">Food Preference <span class="req">*</span></label>
+                            <select id="m2_food_preference" name="m2_food_preference">
+                                <option value="" selected disabled>Select Food Preference</option>
+                                <option value="Vegetarian">Vegetarian</option>
+                                <option value="Non-Vegetarian">Non-Vegetarian</option>
+                            </select>
                         </div>
                         <div class="form-group full-width">
                             <label>Alternative Phone Number (Optional)</label>
@@ -414,6 +430,6 @@
     <!-- Central Configuration & Supabase Handler Scripts -->
     <script src="/frontend/EVENTS%20%282%29/Innovatia2027/frontend/config.js?v=2.2"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="/frontend/EVENTS%20%282%29/Innovatia2027/frontend/script.js?v=2.2"></script>
+    <script src="/frontend/EVENTS%20%282%29/Innovatia2027/frontend/script.js?v=2.3"></script>
 </body>
 </html>

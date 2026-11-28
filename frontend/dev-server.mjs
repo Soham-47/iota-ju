@@ -29,6 +29,7 @@ const cleanPages = new Map([
   // Innovatia 2027 routes
   ['/events/innovatia2027', 'frontend/EVENTS (2)/Innovatia2027/frontend/innovatia2027.html'],
   ['/events/innovatia2027/register', 'frontend/EVENTS (2)/Innovatia2027/frontend/RegisterInnovatia2027.html'],
+  ['/events/innovatia2027/faqs', 'frontend/EVENTS (2)/Innovatia2027/frontend/FAQs.html'],
 ]);
 
 const legacyPrefixes = new Map([
