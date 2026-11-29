@@ -1,7 +1,7 @@
 
 /**
  * Innovatia 2026 Registration Frontend Script (Supabase Storage & DB Integration)
- * Location: frontend/EVENTS (2)/Innovatia2026/frontend/script.js
+ * Location: frontend/EVENTS (2)/Innovatia2027/frontend/script.js
  *
  * Uses central configuration from config.js (loaded from .env).
  * Uploads receipt screenshots to Supabase Storage and records registrations in Supabase PostgreSQL.
