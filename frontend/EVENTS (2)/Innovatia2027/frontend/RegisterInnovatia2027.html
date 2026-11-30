@@ -157,6 +157,13 @@
             background: rgba(255, 255, 255, 0.07);
         }
 
+        input[type="tel"]:valid:not(:placeholder-shown),
+        input[name="upi_ref_id"]:valid:not(:placeholder-shown) {
+            border-color: #2ecc71;
+            box-shadow: 0 0 12px rgba(46, 204, 113, 0.3);
+            background: rgba(46, 204, 113, 0.08);
+        }
+
         select option {
             background: #0d1b2a;
             color: #ffffff;
@@ -307,7 +314,7 @@
                     </div>
                     <div class="form-group">
                         <label>WhatsApp Number <span class="req">*</span></label>
-                        <input type="tel" name="m1_whatsapp" placeholder="10-digit phone number" required />
+                        <input type="tel" name="m1_whatsapp" placeholder="10-digit phone number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Enter exactly 10 digits." required />
                     </div>
                     <div class="form-group">
                         <label for="m1_food_preference">Food Preference <span class="req">*</span></label>
@@ -319,7 +326,7 @@
                     </div>
                     <div class="form-group full-width">
                         <label>Alternative Phone Number (Optional)</label>
-                        <input type="tel" name="m1_alt_phone" placeholder="Emergency contact number" />
+                        <input type="tel" name="m1_alt_phone" placeholder="Emergency contact number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Enter exactly 10 digits." />
                     </div>
                 </div>
 
@@ -351,7 +358,7 @@
                         </div>
                         <div class="form-group">
                             <label>WhatsApp Number <span class="req">*</span></label>
-                            <input type="tel" id="m2_whatsapp" name="m2_whatsapp" placeholder="10-digit phone number" />
+                            <input type="tel" id="m2_whatsapp" name="m2_whatsapp" placeholder="10-digit phone number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Enter exactly 10 digits." />
                         </div>
                         <div class="form-group">
                             <label for="m2_food_preference">Food Preference <span class="req">*</span></label>
@@ -363,7 +370,7 @@
                         </div>
                         <div class="form-group full-width">
                             <label>Alternative Phone Number (Optional)</label>
-                            <input type="tel" name="m2_alt_phone" placeholder="Alternative contact number" />
+                            <input type="tel" name="m2_alt_phone" placeholder="Alternative contact number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Enter exactly 10 digits." />
                         </div>
                     </div>
                 </div>
@@ -392,7 +399,7 @@
                 <div class="form-grid">
                     <div class="form-group full-width">
                         <label>UPI Reference / Transaction ID <span class="req">*</span></label>
-                        <input type="text" name="upi_ref_id" placeholder="12-digit UPI Ref / UTR / Txn ID" required />
+                        <input type="text" name="upi_ref_id" placeholder="12-digit UPI Ref / UTR / Txn ID" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" title="Enter exactly 12 digits." required />
                     </div>
                     <div class="form-group full-width">
                         <label>Upload Payment Receipt Screenshot <span class="req">*</span></label>
