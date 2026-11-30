@@ -1,6 +1,6 @@
 /**
- * Central configuration for Innovatia 2026 Registration Portal
- * Location: frontend/EVENTS (2)/Innovatia2026/frontend/config.js
+ * Central configuration for Innovatia 2027 Registration Portal
+ * Location: frontend/EVENTS (2)/Innovatia2027/frontend/config.js
  *
  * Loads environment variables from .env (with safe local/runtime fallbacks)
  * Connects directly to Supabase without requiring a separate backend server.

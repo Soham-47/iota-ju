@@ -121,6 +121,10 @@
     {
       "source": "/events/innovatia2027/register",
       "destination": "/frontend/EVENTS%20%282%29/Innovatia2027/frontend/RegisterInnovatia2027"
+    },
+    {
+      "source": "/events/innovatia2027/faqs",
+      "destination": "/frontend/EVENTS%20%282%29/Innovatia2027/frontend/FAQs"
     }
   ],
   "redirects": [

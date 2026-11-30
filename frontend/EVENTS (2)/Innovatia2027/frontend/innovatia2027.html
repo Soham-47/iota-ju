@@ -497,6 +497,66 @@
                 width: 100%;
             }
         }
+
+        /* FAQ link beside registration badge */
+        .hero-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+        .hero-tag-row .hero-tag { margin-bottom: 0; }
+        .faq-link { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: .4rem 1rem; border: 1px solid rgba(205,170,90,.5); border-radius: 50px; color: #cdaa5a; text-decoration: none; font-size: .82rem; font-weight: 600; transition: background .2s, border-color .2s; }
+        .faq-link:hover, .faq-link:focus-visible { background: rgba(205,170,90,.12); border-color: #cdaa5a; }
+
+        /* Phone layout: desktop rules above remain unchanged. */
+        @media (max-width: 600px) {
+            body { background-attachment: scroll; }
+            .top-bar { padding: 10px 16px 0; gap: 8px; }
+            .back-link { font-size: .75rem; gap: 6px; min-height: 44px; }
+            .top-bar > span { font-size: .62rem !important; text-align: right; letter-spacing: .03em; }
+            .event-split-layout { padding: 12px 16px 28px; gap: 22px; }
+            .poster-col { height: auto; }
+            .poster-container { height: auto; border-radius: 16px; }
+            .poster-img { display: block; height: auto; max-height: 52vh; padding: 8px; }
+            .content-col { width: 100%; padding-top: 0; }
+            .hero-tag-row { gap: 8px; flex-wrap: nowrap; margin-bottom: 12px; }
+            .hero-tag { font-size: .65rem; letter-spacing: .06em; padding: 6px 9px; gap: 5px; }
+            .hero-tag .pulse-dot { flex: 0 0 7px; height: 7px; }
+            .faq-link { font-size: .75rem; padding: 8px 12px; gap: 6px; min-height: 44px; white-space: nowrap; }
+            .content-col h1 { font-size: clamp(1.9rem, 8vw, 2.55rem); letter-spacing: -.035em; margin-bottom: 12px; }
+            .content-col > p { font-size: .875rem; line-height: 1.65; margin-bottom: 20px; }
+            .action-panel { flex-direction: row; align-items: center; flex-wrap: nowrap; gap: 10px; padding: 14px; border-radius: 14px; margin-bottom: 22px; }
+            .status-badge { min-width: 0; }
+            .status-badge p { font-size: .60rem; letter-spacing: .04em; }
+            .status-badge strong { font-size: 1rem; white-space: nowrap; }
+            .cta-group { flex-shrink: 0; }
+            .event-btn { font-size: .78rem; padding: 10px 12px; min-height: 44px; border-radius: 9px; gap: 6px; white-space: nowrap; }
+            .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; }
+            .info-box { min-width: 0; padding: 12px 10px; border-radius: 13px; }
+            .info-box h3 { font-size: .77rem; gap: 6px; margin-bottom: 6px; line-height: 1.35; }
+            .info-box h3 i { font-size: .9rem; flex-shrink: 0; }
+            .info-box p { font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
+            .section-title { font-size: 1.25rem; line-height: 1.3; gap: 8px; margin-bottom: 12px; }
+            .feature-list { gap: 10px; margin-bottom: 26px; }
+            .feature-item { padding: 12px; gap: 11px; border-radius: 13px; }
+            .feature-icon { width: 36px; height: 36px; font-size: 1.1rem; border-radius: 9px; }
+            .feature-text { min-width: 0; }
+            .feature-text h4 { font-size: .92rem; line-height: 1.35; margin-bottom: 5px; }
+            .feature-text p { font-size: .81rem; line-height: 1.55; }
+            .gallery-link { width: 44px; height: 44px; font-size: .9rem; }
+            .gallery-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 79%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: 0 0 10px; margin-bottom: 26px; scrollbar-width: thin; scrollbar-color: #cdaa5a66 transparent; }
+            .gallery-card { scroll-snap-align: start; min-width: 0; border-radius: 13px; padding: 6px; }
+            .gallery-card img { height: auto; aspect-ratio: 16 / 10; border-radius: 8px; }
+            .gallery-caption { font-size: .77rem; padding: 8px 4px 4px; }
+            .contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+            .contact-card { min-width: 0; padding: 12px 10px; border-radius: 13px; }
+            .contact-card h4 { font-size: .84rem; line-height: 1.4; }
+            .contact-card p { font-size: .72rem; gap: 4px; overflow-wrap: anywhere; }
+            .poster-container:hover, .info-box:hover, .gallery-card:hover, .event-btn:hover { transform: none; }
+        }
+        @media (max-width: 350px) {
+            .event-split-layout { padding-left: 12px; padding-right: 12px; }
+            .top-bar { padding-left: 12px; padding-right: 12px; }
+            .action-panel { padding: 10px; }
+            .event-btn { padding: 10px 8px; }
+            .contact-card p { font-size: .67rem; }
+        }
     </style>
 </head>
 <body>
@@ -520,8 +580,13 @@
 
         <!-- Event Showcase & CTA -->
         <section class="content-col fade-in">
-            <div class="hero-tag">
-                <span class="pulse-dot"></span> Registrations Open
+            <div class="hero-tag-row">
+                <div class="hero-tag">
+                    <span class="pulse-dot"></span> Registrations Open
+                </div>
+                <a class="faq-link" href="/events/innovatia2027/faqs">
+                    <i class="fas fa-question-circle" aria-hidden="true"></i> FAQs <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
             </div>
             
             <h1>Innovatia 2027</h1>
