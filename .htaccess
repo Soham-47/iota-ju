@@ -21,6 +21,9 @@ RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/views/lordOfTheRings\.html$ /events/lor
 RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/views/lordOfRings\.html$ /events/lord-of-the-rings [R=301,END]
 RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/views/connexion\.html$ /events/connexion [R=301,END]
 RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/views/innovatia\.html$ /events/innovatia [R=301,END]
+RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/Innovatia2027/frontend/innovatia2027\.html$ /events/innovatia2027 [R=301,END]
+RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/Innovatia2027/frontend/RegisterInnovatia2027\.html$ /events/innovatia2027/register [R=301,END]
+RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/Innovatia2027/frontend/FAQs\.html$ /events/innovatia2027/faqs [R=301,END]
 RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/views/lordOfRings25\.html$ /events/lord-of-the-rings-2025 [R=301,END]
 RewriteRule ^(?:frontend/)?EVENTS\ \(2\)/views/seminarAutomotiveElectronics\.html$ /events/automotive-electronics-seminar [R=301,END]
 
@@ -70,6 +73,9 @@ RewriteRule ^events/lord-of-the-ring/?$ frontend/EVENTS\ \(2\)/views/lordOfTheRi
 RewriteRule ^events/lord-of-the-rings/?$ frontend/EVENTS\ \(2\)/views/lordOfRings.html [END]
 RewriteRule ^events/connexion/?$ frontend/EVENTS\ \(2\)/views/connexion.html [END]
 RewriteRule ^events/innovatia/?$ frontend/EVENTS\ \(2\)/views/innovatia.html [END]
+RewriteRule ^events/innovatia2027/?$ frontend/EVENTS\ \(2\)/Innovatia2027/frontend/innovatia2027.html [END]
+RewriteRule ^events/innovatia2027/register/?$ frontend/EVENTS\ \(2\)/Innovatia2027/frontend/RegisterInnovatia2027.html [END]
+RewriteRule ^events/innovatia2027/faqs/?$ frontend/EVENTS\ \(2\)/Innovatia2027/frontend/FAQs.html [END]
 RewriteRule ^events/lord-of-the-rings-2025/?$ frontend/EVENTS\ \(2\)/views/lordOfRings25.html [END]
 RewriteRule ^events/automotive-electronics-seminar/?$ frontend/EVENTS\ \(2\)/views/seminarAutomotiveElectronics.html [END]
 
