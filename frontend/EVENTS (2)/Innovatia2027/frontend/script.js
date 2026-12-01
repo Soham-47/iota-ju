@@ -367,6 +367,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     restoreFormDraft(regForm);
 
+    const numericInputs = regForm.querySelectorAll('input[type="tel"], input[name="upi_ref_id"]');
+    numericInputs.forEach(input => {
+        const keepDigitsWithinLimit = function () {
+            input.value = input.value.replace(/\D/g, "").slice(0, input.maxLength);
+        };
+        keepDigitsWithinLimit();
+        input.addEventListener("input", keepDigitsWithinLimit);
+    });
+
     regForm.addEventListener("input", function () { saveFormDraft(regForm); });
     regForm.addEventListener("change", function () { saveFormDraft(regForm); });
     window.addEventListener("beforeunload", function () { saveFormDraft(regForm); });
